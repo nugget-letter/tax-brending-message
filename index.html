@@ -531,8 +531,9 @@ section.tasks{height:320vh;padding:0;display:block;overflow:visible}
 }
 .modal-x{position:absolute;top:14px;right:14px;width:32px;height:32px;border:none;border-radius:50%;background:rgba(0,0,0,.05);color:#5B6678;font-size:19px;line-height:1;cursor:pointer}
 .modal-x:hover{background:rgba(0,0,0,.1)}
-.modal-card h3{font-size:22px;font-weight:500;margin:0;color:#121826}
+.modal-card h3{font-size:22px;font-weight:500;margin:0 0 22px;color:#121826}
 .modal-sub{color:#5B6678;font-size:14px;line-height:1.6;margin:8px 0 22px}
+.modal-notice{margin:14px 0 2px;padding:12px 14px;border-radius:var(--r-sm);background:#F4F6EF;color:#5B6678;font-size:12.5px;line-height:1.6}
 .field{display:block;margin-bottom:14px}
 .field > span.lb{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:#121826}
 .field-hint{font-weight:400;color:#5B6678}
@@ -841,8 +842,7 @@ OOO 대표님
     <button class="modal-x" type="button" data-close="" aria-label="닫기">×</button>
 
     <div id="lead-body">
-      <h3 id="lead-title">코넥트 서비스 신청</h3>
-      <p class="modal-sub">1영업일 안에 연락드리겠습니다.</p>
+      <h3 id="lead-title">코넥트 서비스 무료 신청</h3>
 
       <form id="lead-form" novalidate="">
         <label class="field" id="f-name">
@@ -856,22 +856,19 @@ OOO 대표님
           <span class="err">사무실 이름을 입력해주세요.</span>
         </label>
         <label class="field" id="f-phone">
-          <span class="lb">연락처<span class="req">*</span><span class="field-hint"> · 카카오 알림톡이 발송되니 정확히 입력해주세요</span></span>
+          <span class="lb">연락처<span class="req">*</span></span>
           <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678">
           <span class="err">연락처를 정확히 입력해주세요.</span>
         </label>
-        <label class="field" id="f-email">
-          <span class="lb">이메일<span class="req">*</span></span>
-          <input name="email" type="email" autocomplete="email" placeholder="name@example.com">
-          <span class="err">이메일을 정확히 입력해주세요.</span>
-        </label>
+
+        <p class="modal-notice">정보를 입력하시면 서비스 안내사항이 카카오톡 알림톡으로 발송됩니다. 무료 체험을 위한 별도 카드 등록은 필요하지 않습니다.</p>
 
         <label class="agree" id="f-agree">
           <input type="checkbox" name="agree">
           <span>개인정보 수집과 이용에 동의합니다 <span class="req">(필수)</span></span>
         </label>
         <p class="agree-detail">
-          이름, 사무실 이름, 연락처, 이메일은 무료 체험 상담과 서비스 안내에만 이용합니다.
+          이름, 사무실 이름, 연락처는 무료 체험 상담과 서비스 안내에만 이용합니다.
           문의 처리 후 1년간 보관한 뒤 파기합니다. 동의하지 않으실 수 있으며, 이 경우 신청 접수가 어렵습니다.
         </p>
 
@@ -951,15 +948,13 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwl3XRIdaU6vzkeaZgq
     var v = {
       name:   el.name.value.trim(),
       office: el.office.value.trim(),
-      phone:  el.phone.value.trim(),
-      email:  el.email.value.trim()
+      phone:  el.phone.value.trim()
     };
     var digits = v.phone.replace(/[^0-9]/g, "");
     var checks = [
       ["f-name",   v.name.length === 0],
       ["f-office", v.office.length === 0],
       ["f-phone",  digits.length < 9 || digits.length > 11],
-      ["f-email",  !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)],
       ["f-agree",  !el.agree.checked]
     ];
     var firstBad = null;
@@ -978,7 +973,7 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwl3XRIdaU6vzkeaZgq
       btn.textContent = "보내는 중…";
 
       var payload = new URLSearchParams({
-        name: v.name, office: v.office, phone: v.phone, email: v.email,
+        name: v.name, office: v.office, phone: v.phone,
         agree: "동의", source: leadSource()
       });
       /* 구글 Apps Script 는 응답에 CORS 헤더를 주지 않는다.
@@ -1002,7 +997,6 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwl3XRIdaU6vzkeaZgq
         "이름: " + v.name,
         "사무실: " + v.office,
         "연락처: " + v.phone,
-        "이메일: " + v.email,
         "",
         "개인정보 수집과 이용에 동의합니다."
       ];
